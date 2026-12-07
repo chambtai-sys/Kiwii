@@ -7,7 +7,7 @@
  | |/ (_)        (_)(_)  [BETA]
  | ' / _ _  _  _  _ _    v0.1.0-beta
  |  < | | || || || | |   PowerShell Customization Toolkit
- |_|\_|_|\_,_|\_,_|_|_|  https://github.com/kiwii-ps
+ |_|\_|_|\_,_|\_,_|_|_|  https://github.com/chambtai-sys/Kiwii
 ```
 
 [![PowerShell](https://img.shields.io/badge/PowerShell-7.0%2B-blue.svg)](https://microsoft.com/powershell)
