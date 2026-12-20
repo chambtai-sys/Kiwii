@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  windows:
+    # The important job: Kiwii claims Windows PowerShell 5.1 support,
+    # so CI runs the full suite under BOTH editions on Windows.
+    # `shell: powershell` is Windows PowerShell 5.1 on windows-latest;
+    # `shell: pwsh` is PowerShell 7.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests (PowerShell 7)
+        shell: pwsh
+        run: ./tests/Kiwii.Tests.ps1
+      - name: Run tests (Windows PowerShell 5.1)
+        shell: powershell
+        run: ./tests/Kiwii.Tests.ps1
+      - name: Manifest is valid in both editions
+        shell: powershell
+        run: |
+          $m = Test-ModuleManifest -Path ./src/Kiwii/Kiwii.psd1
+          if ($m.Version.ToString() -ne '2.0.0') { throw "Unexpected version $($m.Version)" }
+          Write-Host "Kiwii $($m.Version) manifest OK under $($PSVersionTable.PSVersion)"
+
+  ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests (PowerShell 7 on Linux)
+        shell: pwsh
+        run: ./tests/Kiwii.Tests.ps1
+      - name: Static consistency checks
+        run: python3 tools/static_check.py
