@@ -1,0 +1,11 @@
+# Local Kiwii config / backups should never be committed
+.kiwii/
+*.kiwii-backup-*
+config.json.tmp
+
+# Release artifacts
+kiwii-*.zip
+
+# OS noise
+.DS_Store
+Thumbs.db
