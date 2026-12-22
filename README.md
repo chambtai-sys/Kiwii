@@ -25,6 +25,12 @@ same commands, with the beta's bugs fixed and a lot added. See
 
 ---
 
+## Trailer
+
+[![Watch the trailer](docs/trailer-poster.jpg)](docs/trailer.mp4)
+
+*Click the poster to watch — 29 seconds — rescue #8, your terminal, prettier. Peace, Jules.*
+
 ## ✨ Features
 
 - 🎨 **8 color themes** — Kiwi, Cyberpunk, Ocean, Dracula, Minimal,
